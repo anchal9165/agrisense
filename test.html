@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test ThingSpeak Data</title>
+</head>
+<body>
+    <h1>ThingSpeak Data Test</h1>
+    <div id="data">Loading...</div>
+    
+    <script>
+        const apiKey = "2KUG80FNMZ02NQGF";
+        const channelId = "3063153";
+        
+        async function fetchThingSpeakData() {
+            try {
+                const url = `https://api.thingspeak.com/channels/${channelId}/feeds/last.json?api_key=${apiKey}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                document.getElementById('data').innerHTML = `
+                    <p>Soil Moisture: ${data.field1}%</p>
+                    <p>Temperature: ${data.field2}°C</p>
+                    <p>Humidity: ${data.field3}%</p>
+                    <p>Light Intensity: ${data.field4} lux</p>
+                    <p>Last Updated: ${data.created_at}</p>
+                `;
+            } catch (error) {
+                document.getElementById('data').innerHTML = `Error: ${error.message}`;
+            }
+        }
+        
+        fetchThingSpeakData();
+    </script>
+</body>
+</html>

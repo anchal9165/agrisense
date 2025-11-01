@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Dashboard Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .card { background: white; padding: 20px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .data { font-size: 32px; font-weight: bold; color: #0066cc; margin: 10px 0; }
+        .status { padding: 8px 16px; border-radius: 4px; display: inline-block; margin: 10px 0; }
+        .ok { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { background: #0066cc; color: white; border: none; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-size: 16px; margin: 5px; }
+        button:hover { background: #0052a3; }
+    </style>
+</head>
+<body>
+    <h1>🌱 AgriSense Dashboard - Live Data Test</h1>
+    
+    <div class="card">
+        <h2>Connection Status</h2>
+        <div id="status" class="status">Testing...</div>
+    </div>
+    
+    <div class="card">
+        <h2>🌾 Soil Moisture</h2>
+        <div id="moisture" class="data">--</div>
+        <p>Percentage</p>
+    </div>
+    
+    <div class="card">
+        <h2>🌡️ Temperature</h2>
+        <div id="temperature" class="data">--</div>
+        <p>Celsius</p>
+    </div>
+    
+    <div class="card">
+        <h2>💧 Humidity</h2>
+        <div id="humidity" class="data">--</div>
+        <p>Percentage</p>
+    </div>
+    
+    <div class="card">
+        <h2>☀️ Light Intensity</h2>
+        <div id="light" class="data">--</div>
+        <p>Lux</p>
+    </div>
+    
+    <div class="card">
+        <button onclick="loadData()">🔄 Refresh Data</button>
+        <button onclick="window.location.href='index.html'">📊 Open Main Dashboard</button>
+        <p id="lastUpdate" style="margin-top: 15px; color: #666;">Last update: Never</p>
+    </div>
+
+    <script>
+        const API_KEY = "2KUG80FNMZ02NQGF";
+        const CHANNEL_ID = "3063153";
+        
+        async function loadData() {
+            const status = document.getElementById('status');
+            status.textContent = 'Loading...';
+            status.className = 'status';
+            
+            try {
+                const url = `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds/last.json?api_key=${API_KEY}`;
+                console.log('Fetching from:', url);
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Received data:', data);
+                
+                // Update display
+                document.getElementById('moisture').textContent = parseFloat(data.field1 || 0).toFixed(2) + ' %';
+                document.getElementById('temperature').textContent = parseFloat(data.field2 || 0).toFixed(2) + ' °C';
+                document.getElementById('humidity').textContent = parseFloat(data.field3 || 0).toFixed(2) + ' %';
+                document.getElementById('light').textContent = parseFloat(data.field4 || 0).toFixed(2) + ' lux';
+                
+                status.textContent = '✅ Connected';
+                status.className = 'status ok';
+                
+                document.getElementById('lastUpdate').textContent = 'Last update: ' + new Date(data.created_at).toLocaleString();
+                
+                console.log('✅ Dashboard updated successfully!');
+            } catch (error) {
+                console.error('❌ Error:', error);
+                status.textContent = '❌ Error: ' + error.message;
+                status.className = 'status error';
+            }
+        }
+        
+        // Auto-load on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            setInterval(loadData, 30000); // Auto-refresh every 30 seconds
+        });
+    </script>
+</body>
+</html>

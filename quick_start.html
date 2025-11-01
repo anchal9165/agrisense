@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Start - Testing ThingSpeak</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; }
+        h2 { color: #3498db; margin-top: 30px; }
+        .step {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+        .important {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 5px;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 AgriSense Quick Start Guide</h1>
+        <p>Follow these steps to get your ThingSpeak data displaying on your dashboard.</p>
+
+        <div class="important">
+            <strong>✅ Good News!</strong> All the necessary fixes have been applied. Your dashboard should now be able to fetch data from ThingSpeak.
+        </div>
+
+        <h2>📋 Step 1: Start Your Data Simulator</h2>
+        <div class="step">
+            <p>Open a terminal/command prompt and run:</p>
+            <code>python data_simulator.py</code>
+            <p style="margin-top: 10px;">This will send sensor data to ThingSpeak every 20 seconds.</p>
+        </div>
+
+        <h2>🧪 Step 2: Test ThingSpeak Connection</h2>
+        <div class="step">
+            <p><strong>SABSE PEHLE YEH TEST KAREIN:</strong></p>
+            <a href="live_test.html" class="btn" style="background: #e74c3c; font-size: 18px;">🔴 LIVE TEST - CLICK HERE FIRST!</a>
+            <p style="margin-top: 15px;">Yeh test page aapko exactly batayega ki kya problem hai.</p>
+            <br>
+            <p>Baaki test pages:</p>
+            <a href="diagnostic.html" class="btn">🔍 Diagnostic Tool</a>
+            <a href="enhanced_thingspeak_test.html" class="btn">Advanced Test</a>
+            <a href="thingspeak_test.html" class="btn">Simple Test</a>
+        </div>
+
+        <h2>📊 Step 3: Open Your Dashboard</h2>
+        <div class="step">
+            <p>Once the test confirms data is flowing, open your main dashboard:</p>
+            <a href="index.html" class="btn">Open Dashboard</a>
+            <p style="margin-top: 10px;">The dashboard will automatically fetch and display data every 30 seconds.</p>
+        </div>
+
+        <div class="success">
+            <strong>🎉 What's Been Fixed:</strong>
+            <ul>
+                <li>✅ Fixed script references in all HTML pages (Script.js)</li>
+                <li>✅ Added automatic retry mechanism (3 attempts)</li>
+                <li>✅ Improved error handling and connection status</li>
+                <li>✅ Added fallback data for offline testing</li>
+                <li>✅ Created test pages for verification</li>
+            </ul>
+        </div>
+
+        <h2>🔧 Troubleshooting</h2>
+        <div class="step">
+            <p><strong>If data still doesn't show:</strong></p>
+            <ol>
+                <li>Check browser console (F12) for errors</li>
+                <li>Verify your ThingSpeak API key: <code>2KUG80FNMZ02NQGF</code></li>
+                <li>Ensure the data simulator is running</li>
+                <li>Check your internet connection</li>
+                <li>Wait ~20-30 seconds for data to appear</li>
+            </ol>
+        </div>
+
+        <h2>🎯 Key Configuration</h2>
+        <div class="step">
+            <p><strong>Update Interval:</strong> 30 seconds (configurable in Script.js)</p>
+            <p><strong>Retry Attempts:</strong> 3 times with 2-second delay</p>
+            <p><strong>Timeout:</strong> 10 seconds per request</p>
+        </div>
+
+        <h2>📱 Dashboard Pages</h2>
+        <div class="step">
+            <a href="index.html" class="btn">Dashboard</a>
+            <a href="trends.html" class="btn">Trends</a>
+            <a href="alerts.html" class="btn">Alerts</a>
+            <a href="settings.html" class="btn">Settings</a>
+        </div>
+    </div>
+</body>
+</html>

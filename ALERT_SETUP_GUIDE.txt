@@ -1,0 +1,252 @@
+==============================================
+  AgriSense - Email & SMS Alert Setup Guide
+==============================================
+
+📧 EMAIL ALERTS SETUP (Using EmailJS - FREE)
+==============================================
+
+Step 1: Create EmailJS Account
+-------------------------------
+1. Go to: https://www.emailjs.com/
+2. Click "Sign Up" (FREE account)
+3. Verify your email
+
+Step 2: Add Email Service
+--------------------------
+1. Go to: https://dashboard.emailjs.com/admin
+2. Click "Add New Service"
+3. Choose "Gmail" (or any email provider)
+4. Connect your Gmail account
+5. Note down your SERVICE ID (e.g., "service_abc123")
+
+Step 3: Create Email Template
+------------------------------
+1. Go to: https://dashboard.emailjs.com/admin/templates
+2. Click "Create New Template"
+3. Template content:
+
+   Subject: 🚨 AgriSense Critical Alert - {{sensor_name}}
+
+   Body:
+   Dear User,
+
+   A critical alert has been detected in your AgriSense system:
+
+   Alert Type: {{alert_type}}
+   Sensor: {{sensor_name}}
+   Message: {{alert_message}}
+   Value: {{sensor_value}}
+   Time: {{timestamp}}
+
+   Please check your dashboard immediately:
+   {{dashboard_link}}
+
+   Best regards,
+   AgriSense Monitoring System
+
+4. Note down your TEMPLATE ID (e.g., "template_xyz789")
+
+Step 4: Get Public Key
+----------------------
+1. Go to: https://dashboard.emailjs.com/admin/account
+2. Copy your "Public Key" (e.g., "abc123XYZ")
+
+Step 5: Update Code
+--------------------
+Open these files and replace:
+
+📄 index.html (Line ~560)
+📄 trends.html (Line ~570)
+📄 alerts.html (Line ~480)
+📄 settings.html (Line ~460)
+
+Replace:
+  emailjs.init("YOUR_PUBLIC_KEY");
+With:
+  emailjs.init("abc123XYZ");  // Your actual public key
+
+
+📄 dashboard.js (around line 650)
+Replace:
+  emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+With:
+  emailjs.send('service_abc123', 'template_xyz789', templateParams)
+
+
+==============================================
+📱 SMS ALERTS SETUP (Using Twilio - FREE $15 Credit!)
+==============================================
+
+Step 1: Create Twilio Account (100% FREE)
+------------------------------------------
+1. Go to: https://www.twilio.com/try-twilio
+2. Click "Sign up for free"
+3. Fill details:
+   - Email
+   - Password
+   - Country: India
+4. Verify email & phone number
+5. Get FREE $15 credit (500+ SMS!) 🎉
+
+Step 2: Get Your Twilio Phone Number (FREE)
+--------------------------------------------
+1. After login, Twilio will ask: "Get a phone number"
+2. Click "Get a Trial Number"
+3. Accept the number (e.g., +1 234 567 8900)
+4. Note this number down
+
+Step 3: Get API Credentials
+----------------------------
+1. Go to: https://console.twilio.com/
+2. You'll see on dashboard:
+   - Account SID (e.g., ACxxxx1234...)
+   - Auth Token (e.g., abc123xyz...)
+3. Copy both
+
+Step 4: Add Verified Phone Numbers (For Testing)
+-------------------------------------------------
+1. Go to: https://console.twilio.com/us1/develop/phone-numbers/manage/verified
+2. Click "Add a new number"
+3. Enter your phone: +91 XXXXX XXXXX
+4. Verify via SMS code
+5. Now you can send SMS to this number!
+
+Step 5: Update Code
+--------------------
+📄 dashboard.js (around line 680)
+
+Replace:
+  const TWILIO_ACCOUNT_SID = 'YOUR_TWILIO_ACCOUNT_SID';
+  const TWILIO_AUTH_TOKEN = 'YOUR_TWILIO_AUTH_TOKEN';
+  const TWILIO_PHONE_NUMBER = 'YOUR_TWILIO_PHONE';
+
+With:
+  const TWILIO_ACCOUNT_SID = 'ACxxxx1234...';
+  const TWILIO_AUTH_TOKEN = 'abc123xyz...';
+  const TWILIO_PHONE_NUMBER = '+1234567890';  // Your Twilio number
+
+⚠️ IMPORTANT NOTES:
+- FREE trial can ONLY send to verified numbers
+- Add your phone in "Verified Caller IDs" first
+- After $15 credit finish, need to upgrade (₹0.50/SMS)
+- For production, upgrade account to send to any number
+
+
+==============================================
+🧪 TESTING YOUR SETUP
+==============================================
+
+Test Email Alerts:
+------------------
+1. Go to Settings page
+2. Enable "Email Alerts" toggle
+3. Enter your email: yourname@gmail.com
+4. Click "Save Notification Settings"
+5. Manually trigger alert by changing sensor threshold
+6. Check your email inbox!
+
+Test SMS Alerts:
+----------------
+1. Go to Settings page
+2. Enable "SMS Alerts" toggle
+3. Enter phone: +91 98765 43210
+4. Click "Save Notification Settings"
+5. Manually trigger alert
+6. Check your phone for SMS!
+
+
+==============================================
+💰 PRICING & LIMITS
+==============================================
+
+EmailJS (FREE Plan):
+--------------------
+✅ 200 emails/month FREE
+✅ Unlimited templates
+✅ No credit card required
+Upgrade: $15/month for 10,000 emails
+
+Twilio SMS (FREE Trial):
+------------------------
+✅ $15 FREE credit on signup
+✅ 500+ SMS FREE (India: ~300 SMS)
+✅ No payment needed initially
+⚠️ Trial limitation: Only verified numbers
+
+After FREE credit:
+₹0.50 per SMS (India)
+$0.0075 per SMS (International)
+
+
+==============================================
+🔧 ALTERNATIVE SMS SERVICES
+==============================================
+
+1. Twilio (Recommended - FREE $15)
+   - FREE trial with $15 credit
+   - Most reliable worldwide
+   - Best documentation
+   - ₹0.50 per SMS after credit
+
+2. MSG91 (https://msg91.com/)
+   - India-specific
+   - ₹0.15 per SMS
+   - Good for production
+
+3. Fast2SMS (https://www.fast2sms.com/)
+   - Cheapest for India
+   - ₹0.10 per SMS
+   - Minimum ₹10 recharge
+
+4. TextLocal (https://www.textlocal.in/)
+   - ₹0.20 per SMS
+   - Good support
+
+
+==============================================
+📝 QUICK START CHECKLIST
+==============================================
+
+□ Create EmailJS account
+□ Add Gmail service
+□ Create email template
+□ Get public key
+□ Update public key in HTML files
+□ Update service & template IDs in dashboard.js
+□ Create Twilio account (FREE $15 credit!)
+□ Get Twilio phone number
+□ Get Account SID & Auth Token
+□ Add verified phone numbers
+□ Update Twilio credentials in dashboard.js
+□ Test email alerts
+□ Test SMS alerts
+□ Done! ✅
+
+
+==============================================
+❓ NEED HELP?
+==============================================
+
+Email not sending?
+- Check EmailJS dashboard for errors
+- Verify public key is correct
+- Check browser console (F12) for errors
+- Ensure email template exists
+
+SMS not sending?
+- Check Fast2SMS balance
+- Verify API key is active
+- Check phone number format (+91XXXXXXXXXX)
+- Check Fast2SMS dashboard logs
+
+Common Issues:
+- "emailjs is not defined" → EmailJS script not loaded
+- "Failed to send" → Wrong service/template ID
+- "SMS failed" → Insufficient balance or wrong API key
+
+
+For more help, check:
+📧 EmailJS Docs: https://www.emailjs.com/docs/
+📱 Fast2SMS Docs: https://www.fast2sms.com/dashboard/dev-api
+
+==============================================

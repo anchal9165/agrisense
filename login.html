@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense - Login</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%);
+            animation: gradientShift 10s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo-spin {
+            animation: gentleSpin 3s ease-in-out infinite;
+        }
+        
+        @keyframes gentleSpin {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+        
+        .input-focus:focus {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+        }
+        
+        .btn-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+        
+        .btn-hover:active {
+            transform: translateY(0);
+        }
+        
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-hover:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .tab-active {
+            animation: tabPulse 0.3s ease;
+        }
+        
+        @keyframes tabPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .success-check {
+            animation: checkmark 0.5s ease;
+        }
+        
+        @keyframes checkmark {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        
+        @keyframes blob {
+            0%, 100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+        
+        .card-shadow {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1), 0 0 20px rgba(14, 165, 233, 0.2);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-green-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+    
+    <div class="glass-effect rounded-3xl shadow-2xl p-6 md:p-8 max-w-lg w-full card-shadow relative z-10">
+        <!-- Logo & Title -->
+        <div class="text-center mb-6">
+            <div class="relative inline-block mb-3">
+                <div class="absolute inset-0 bg-primary-400 rounded-2xl blur-lg opacity-50 animate-pulse"></div>
+                <div class="relative bg-gradient-to-br from-primary-500 to-primary-600 w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl floating">
+                    <i data-lucide="sprout" class="w-8 h-8 text-white logo-spin"></i>
+                </div>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary-600 to-green-600 bg-clip-text text-transparent mb-2">AgriSense</h1>
+            <p class="text-gray-700 text-base md:text-lg flex items-center justify-center gap-2 font-medium">
+                <i data-lucide="leaf" class="w-5 h-5 text-green-600"></i>
+                <span>Smart Farming Dashboard</span>
+            </p>
+        </div>
+        
+        <!-- Login Tabs - Removed, both visible now -->
+        
+        <!-- Smart Login Form - Toggle Sections -->
+        <div class="space-y-4">
+            <!-- Email Section -->
+            <div id="emailSection" class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 border-2 border-blue-200 cursor-pointer hover:border-blue-400 transition-all">
+                <div class="flex items-center justify-between mb-3" onclick="toggleSection('email')">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="mail" class="w-5 h-5 text-blue-600"></i>
+                        <h3 class="font-semibold text-gray-800">Email Login</h3>
+                    </div>
+                    <i data-lucide="chevron-down" id="emailChevron" class="w-5 h-5 text-blue-600 transition-transform"></i>
+                </div>
+                <div id="emailFields" class="space-y-2 hidden">
+                    <input type="email" id="emailInput" placeholder="your@email.com" 
+                           class="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:border-primary-500 focus:outline-none input-focus input-glow transition-all">
+                    <input type="password" id="passwordInput" placeholder="Password: admin123" 
+                           class="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:border-primary-500 focus:outline-none input-focus input-glow transition-all">
+                    <button id="emailLoginBtn" class="w-full mt-2 py-3 px-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg btn-hover">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        Login with Email
+                    </button>
+                </div>
+            </div>
+            
+            <!-- OR Divider -->
+            <div class="flex items-center gap-3">
+                <div class="flex-1 h-px bg-gray-300"></div>
+                <span class="text-xs text-gray-500 font-medium">OR</span>
+                <div class="flex-1 h-px bg-gray-300"></div>
+            </div>
+            
+            <!-- Phone Section -->
+            <div id="phoneSection" class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4 border-2 border-purple-200 cursor-pointer hover:border-purple-400 transition-all">
+                <div class="flex items-center justify-between mb-3" onclick="toggleSection('phone')">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="smartphone" class="w-5 h-5 text-purple-600"></i>
+                        <h3 class="font-semibold text-gray-800">Phone Login</h3>
+                    </div>
+                    <i data-lucide="chevron-down" id="phoneChevron" class="w-5 h-5 text-purple-600 transition-transform"></i>
+                </div>
+                <div id="phoneFields" class="space-y-2 hidden">
+                    <input type="tel" id="phoneInput" placeholder="+91 9876543210" 
+                           class="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:border-primary-500 focus:outline-none input-focus input-glow transition-all">
+                    
+                    <!-- OTP Section (hidden initially) -->
+                    <div id="otpSection" class="hidden">
+                        <input type="text" id="otpInput" placeholder="Enter 4-digit OTP" maxlength="4"
+                               class="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:border-primary-500 focus:outline-none input-focus input-glow text-center text-xl font-bold tracking-widest transition-all">
+                        <div class="mt-2 p-2 bg-green-50 border border-green-200 rounded-lg text-center">
+                            <p class="text-xs text-green-700">
+                                ✅ <strong>OTP:</strong> <span class="text-lg font-bold text-green-600">1234</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <button id="sendOtpBtn" class="w-full mt-2 py-3 px-4 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg btn-hover">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        Send OTP
+                    </button>
+                    
+                    <button id="verifyOtpBtn" class="hidden w-full py-3 px-4 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg btn-hover">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        Verify OTP
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quick Info -->
+            <div class="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                <p class="text-xs text-gray-600 text-center">
+                    💡 <strong>Quick Login:</strong> Any email + password: <code class="bg-gray-200 px-2 py-0.5 rounded">admin123</code>
+                </p>
+            </div>
+            
+            <!-- Test Button (Development Only) -->
+            <div class="mt-2 text-center">
+                <button onclick="testThingSpeakConnection()" class="text-xs text-blue-600 hover:text-blue-800 underline">
+                    Test ThingSpeak Connection
+                </button>
+            </div>
+            
+            <!-- Manual Data Fetch Button -->
+            <div class="mt-2 text-center">
+                <button onclick="fetchSensorDataNow()" class="text-xs text-green-600 hover:text-green-800 underline">
+                    Fetch Sensor Data Now
+                </button>
+            </div>
+        </div>
+        
+        <!-- Error Message -->
+        <div id="errorMessage" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700 text-sm shake">
+            <div class="flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                <span id="errorText"></span>
+            </div>
+        </div>
+        
+        <!-- Success Message -->
+        <div id="successMessage" class="hidden mt-4 p-4 bg-green-50 border-2 border-green-200 rounded-xl text-green-700 text-sm success-check">
+            <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span>Login successful! Redirecting...</span>
+            </div>
+        </div>
+        
+        <!-- Loading -->
+        <div id="loadingIndicator" class="hidden mt-6 text-center">
+            <div class="inline-block w-10 h-10 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-gray-600 mt-3 font-medium">Logging in...</p>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Toggle section function
+        function toggleSection(section) {
+            const emailFields = document.getElementById('emailFields');
+            const phoneFields = document.getElementById('phoneFields');
+            const emailChevron = document.getElementById('emailChevron');
+            const phoneChevron = document.getElementById('phoneChevron');
+            
+            if (section === 'email') {
+                // Toggle email
+                emailFields.classList.toggle('hidden');
+                emailChevron.classList.toggle('rotate-180');
+                // Close phone
+                phoneFields.classList.add('hidden');
+                phoneChevron.classList.remove('rotate-180');
+            } else if (section === 'phone') {
+                // Toggle phone
+                phoneFields.classList.toggle('hidden');
+                phoneChevron.classList.toggle('rotate-180');
+                // Close email
+                emailFields.classList.add('hidden');
+                emailChevron.classList.remove('rotate-180');
+            }
+            
+            // Refresh icons
+            setTimeout(() => lucide.createIcons(), 100);
+        }
+            
+        // Test ThingSpeak connection
+        function testThingSpeakConnection() {
+            console.log('🧪 Testing ThingSpeak connection...');
+                
+            // ThingSpeak configuration
+            const channelId = '3063153';
+            const apiKey = 'ONZRZ6M3VGS83GQL';
+                
+            const url = `https://api.thingspeak.com/channels/${channelId}/feeds/last.json?api_key=${apiKey}`;
+                
+            console.log('📡 Testing URL:', url);
+                
+            fetch(url)
+                .then(response => {
+                    console.log('📥 Response:', response.status, response.statusText);
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('✅ Success! Data:', data);
+                    alert(`✅ ThingSpeak Connection Test Successful!
+
+Status: Connected
+Channel ID: ${channelId}
+Last update: ${data.created_at || 'N/A'}`);
+                })
+                .catch(error => {
+                    console.error('❌ Error:', error);
+                    alert(`❌ ThingSpeak Connection Test Failed!
+
+Error: ${error.message}
+
+Check console for details.`);
+                });
+        }
+        
+        // Manual sensor data fetch
+        function fetchSensorDataNow() {
+            console.log('🔄 Fetching sensor data manually...');
+            
+            // ThingSpeak configuration
+            const channelId = '3063153';
+            const apiKey = 'ONZRZ6M3VGS83GQL';
+            
+            const url = `https://api.thingspeak.com/channels/${channelId}/feeds/last.json?api_key=${apiKey}`;
+            
+            console.log('📡 Fetching URL:', url);
+            
+            fetch(url)
+                .then(response => {
+                    console.log('📥 Response:', response.status, response.statusText);
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('✅ Sensor data received:', data);
+                    
+                    // Show data in alert
+                    const moisture = data.field1 || '--';
+                    const temperature = data.field2 || '--';
+                    const humidity = data.field3 || '--';
+                    const light = data.field4 || '--';
+                    
+                    alert(`✅ Sensor Data Fetched Successfully!
+
+Soil Moisture: ${moisture}%
+Temperature: ${temperature}°C
+Humidity: ${humidity}%
+Light: ${light} lux
+
+Last Update: ${data.created_at || 'N/A'}`);
+                })
+                .catch(error => {
+                    console.error('❌ Error fetching sensor data:', error);
+                    alert(`❌ Failed to fetch sensor data!
+
+Error: ${error.message}
+
+Check console for details.`);
+                });
+        }
+        
+        // Elements
+        const emailLoginBtn = document.getElementById('emailLoginBtn');
+        const sendOtpBtn = document.getElementById('sendOtpBtn');
+        const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const phoneInput = document.getElementById('phoneInput');
+        const otpInput = document.getElementById('otpInput');
+        const otpSection = document.getElementById('otpSection');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const successMessage = document.getElementById('successMessage');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        
+        // Email Login
+        emailLoginBtn.addEventListener('click', () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            // Validation
+            if (!email) {
+                showError('Please enter email address');
+                return;
+            }
+            
+            if (!password) {
+                showError('Please enter password');
+                return;
+            }
+            
+            // Simple password check (demo only - NOT SECURE)
+            if (password !== 'admin123') {
+                showError('Incorrect password! Use "admin123"');
+                return;
+            }
+            
+            // Success!
+            hideError();
+            showSuccess();
+            
+            setTimeout(() => {
+                showLoading(true);
+            }, 500);
+            
+            // Save user info
+            localStorage.setItem('agrisense-auth-type', 'email');
+            localStorage.setItem('agrisense-user-email', email);
+            localStorage.setItem('agrisense-email-alerts', 'true');
+            
+            console.log('✅ Email login successful:', email);
+            
+            // Redirect after short delay
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+        
+        // Send OTP
+        sendOtpBtn.addEventListener('click', () => {
+            const phone = phoneInput.value.trim();
+            
+            if (!phone) {
+                showError('Please enter phone number');
+                return;
+            }
+            
+            // Show OTP input
+            hideError();
+            otpSection.classList.remove('hidden');
+            sendOtpBtn.classList.add('hidden');
+            verifyOtpBtn.classList.remove('hidden');
+            
+            console.log('📱 OTP sent to:', phone);
+        });
+        
+        // Verify OTP
+        verifyOtpBtn.addEventListener('click', () => {
+            const otp = otpInput.value.trim();
+            
+            if (!otp) {
+                showError('Please enter OTP');
+                return;
+            }
+            
+            // Check OTP (demo - always 1234)
+            if (otp !== '1234') {
+                showError('Invalid OTP! Use "1234"');
+                return;
+            }
+            
+            // Success!
+            hideError();
+            showSuccess();
+            
+            setTimeout(() => {
+                showLoading(true);
+            }, 500);
+            
+            const phone = phoneInput.value.trim();
+            
+            // Save user info
+            localStorage.setItem('agrisense-auth-type', 'phone');
+            localStorage.setItem('agrisense-user-phone', phone);
+            localStorage.setItem('agrisense-phone-number', phone);
+            localStorage.setItem('agrisense-sms-alerts', 'true');
+            
+            console.log('✅ Phone verification successful:', phone);
+            
+            // Redirect after short delay
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+        
+        // Helper functions
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+            errorMessage.classList.add('shake');
+            lucide.createIcons();
+            
+            // Remove shake class after animation
+            setTimeout(() => {
+                errorMessage.classList.remove('shake');
+            }, 500);
+        }
+        
+        function hideError() {
+            errorMessage.classList.add('hidden');
+        }
+        
+        function showSuccess() {
+            successMessage.classList.remove('hidden');
+            successMessage.classList.add('success-check');
+            lucide.createIcons();
+        }
+        
+        function hideSuccess() {
+            successMessage.classList.add('hidden');
+        }
+        
+        function showLoading(show) {
+            loadingIndicator.classList.toggle('hidden', !show);
+        }
+        
+        // Check if already logged in
+        const authType = localStorage.getItem('agrisense-auth-type');
+        if (authType) {
+            console.log('Already logged in, redirecting...');
+            window.location.href = 'index.html';
+        }
+        
+        // Initialize icons on load
+        lucide.createIcons();
+    </script>
+</body>
+</html>

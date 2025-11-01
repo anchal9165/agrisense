@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgriSense - Historical Trends">
+    <title>AgriSense - Trends</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0ea5e9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        sensor: {
+                            moisture: '#0ea5e9',
+                            temperature: '#f97316',
+                            humidity: '#22c55e',
+                            light: '#eab308',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Dark mode styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .bg-white {
+            background-color: #1e293b !important;
+        }
+        
+        body.dark-mode .text-gray-900 {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .text-gray-800 {
+            color: #f1f5f9 !important;
+        }
+        
+        body.dark-mode .text-gray-700 {
+            color: #cbd5e1 !important;
+        }
+        
+        body.dark-mode .text-gray-600 {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .text-gray-500 {
+            color: #64748b !important;
+        }
+        
+        body.dark-mode .border-gray-200 {
+            border-color: #334155 !important;
+        }
+        
+        body.dark-mode .bg-gray-50 {
+            background-color: #334155 !important;
+        }
+        
+        body.dark-mode .navbar-slide {
+            background-color: #1e293b !important;
+        }
+        
+        body.dark-mode header {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        
+        body.dark-mode .bg-gradient-to-br {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+        }
+        
+        body.dark-mode .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        /* Dark mode navbar hover */
+        body.dark-mode .nav-link:hover {
+            background-color: #334155 !important;
+        }
+        
+        body.dark-mode .hover\:bg-primary-100:hover {
+            background-color: #334155 !important;
+        }
+        
+        body.dark-mode .active-page {
+            background-color: #334155 !important;
+        }
+        
+        /* Dark mode button improvements */
+        body.dark-mode button {
+            color: #f1f5f9 !important;
+        }
+        
+        body.dark-mode .bg-primary-100 {
+            background-color: #334155 !important;
+        }
+        
+        body.dark-mode .bg-gray-900 {
+            background-color: #475569 !important;
+        }
+        
+        body.dark-mode .hover\:bg-primary-200:hover {
+            background-color: #475569 !important;
+        }
+        
+        body.dark-mode .hover\:bg-gray-800:hover {
+            background-color: #64748b !important;
+        }
+        
+        /* Chart container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 250px;
+            }
+        }
+        
+        /* Mobile font size adjustments */
+        @media (max-width: 768px) {
+            .text-2xl {
+                font-size: 1.25rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.5rem;
+            }
+            
+            .p-5 {
+                padding: 1rem;
+            }
+        }
+        
+        /* Navbar styles */
+        .navbar-slide {
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+            transform: translateX(-100%);
+            background-color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 256px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            /* Ensure navbar is visible on mobile */
+            visibility: visible;
+        }
+        
+        .navbar-slide.open {
+            transform: translateX(0);
+        }
+        
+        /* Overlay for navbar */
+        .navbar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            /* Ensure overlay is visible on mobile */
+            visibility: visible;
+        }
+        
+        .navbar-overlay.open {
+            display: block;
+        }
+        
+        /* Fix for navbar layout on desktop */
+        .navbar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 256px;
+            z-index: 1000;
+        }
+        
+        .main-content {
+            margin-left: 0;
+        }
+        
+        /* Mobile first approach */
+        @media (max-width: 767px) {
+            .main-content {
+                margin-left: 0 !important;
+            }
+        }
+        
+        /* Show navbar on desktop screens */
+        @media (min-width: 768px) {
+            .main-content {
+                margin-left: 256px;
+            }
+            
+            /* Hide mobile menu toggle on desktop */
+            #mobile-menu-toggle {
+                display: none;
+            }
+            
+            /* Hide navbar overlay on desktop */
+            .navbar-overlay {
+                display: none !important;
+            }
+            
+            /* Ensure navbar is visible on desktop */
+            .navbar-slide {
+                transform: translateX(0);
+            }
+            
+            /* Override any transform that might hide the navbar on desktop */
+            .navbar-slide:not(.open) {
+                transform: translateX(0);
+            }
+        }
+        
+    </style>
+</head>
+<body class="text-gray-900 min-h-screen bg-gradient-to-br from-blue-50 to-green-50">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary-500 text-white px-4 py-2 rounded">Skip to main content</a>
+
+    <!-- Navbar Overlay (only visible on mobile) -->
+    <div id="navbar-overlay" class="navbar-overlay"></div>
+
+    <!-- Navbar -->
+    <nav id="slide-navbar" class="navbar-slide navbar-container bg-white shadow-xl rounded-r-xl">
+        <div class="flex flex-col h-full">
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-primary-500 p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">AgriSense</span>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-4">
+                <ul class="space-y-1 px-2">
+                    <li>
+                        <a href="index.html" data-page="dashboard" class="nav-link w-full flex items-center px-4 py-3 rounded-lg text-gray-700 hover:bg-primary-100">
+                            <i data-lucide="gauge" class="w-5 h-5 mr-3"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="trends.html" data-page="trends" class="nav-link w-full flex items-center px-4 py-3 rounded-lg text-gray-700 hover:bg-primary-100 active-page">
+                            <i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>
+                            <span>Trends</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="alerts.html" data-page="alerts" class="nav-link w-full flex items-center px-4 py-3 rounded-lg text-gray-700 hover:bg-primary-100">
+                            <i data-lucide="bell" class="w-5 h-5 mr-3"></i>
+                            <span>Alerts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" data-page="settings" class="nav-link w-full flex items-center px-4 py-3 rounded-lg text-gray-700 hover:bg-primary-100">
+                            <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content min-h-screen flex flex-col">
+        <!-- Top Bar -->
+        <header class="bg-white border-b border-gray-200">
+            <div class="flex items-center justify-between p-4">
+                <!-- Hamburger menu only visible on mobile -->
+                <button id="mobile-menu-toggle" class="p-2 rounded-lg bg-primary-100 text-gray-700 md:hidden">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <h1 class="text-xl font-bold text-gray-900 desktop-title">AgriSense Trends</h1>
+                <div></div> <!-- Spacer -->
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main id="main-content" class="flex-1 p-4 md:p-6">
+            <!-- Trends Page -->
+            <section>
+                <div class="mb-6">
+                    <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
+                        <i data-lucide="trending-up" class="w-6 h-6 inline mr-2 text-primary-500"></i>Historical Trends
+                    </h1>
+                    <p class="text-gray-600 mt-1">Sensor data visualization over time</p>
+                </div>
+                
+                <!-- Statistics Summary -->
+                <!-- Removed - Available on Dashboard -->
+                
+                <!-- Export Options -->
+                <!-- Moved to Settings Page -->
+                
+                <!-- All Sensors Over Time -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-5 border-b border-gray-200">
+                        <div class="flex items-center mb-3 md:mb-0">
+                            <div class="p-2 rounded-lg bg-indigo-100 mr-3">
+                                <i data-lucide="activity" class="w-5 h-5 text-indigo-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">All Sensors Data Over Time</h3>
+                        </div>
+                        <div class="flex items-center">
+                            <button id="toggleAllSensorsScale" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 hover:bg-primary-200 text-gray-700 mr-2">
+                                Toggle Scale
+                            </button>
+                            <span id="allSensorsScaleBadge" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 text-gray-700">
+                                Logarithmic
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="chart-container">
+                            <canvas id="allSensorsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Grid -->
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Moisture Chart -->
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between p-5 border-b border-gray-200">
+                            <div class="flex items-center mb-3 md:mb-0">
+                                <div class="p-2 rounded-lg bg-sensor-moisture/10 mr-3">
+                                    <i data-lucide="droplets" class="w-5 h-5 text-sensor-moisture"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-900">Soil Moisture History</h3>
+                            </div>
+                            <div class="flex items-center">
+                                <button id="toggleMoistureScale" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 hover:bg-primary-200 text-gray-700 mr-2">
+                                    Toggle Scale
+                                </button>
+                                <span class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 text-gray-700">
+                                    Logarithmic
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="chart-container">
+                                <canvas id="moistureChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Temperature Chart -->
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between p-5 border-b border-gray-200">
+                            <div class="flex items-center mb-3 md:mb-0">
+                                <div class="p-2 rounded-lg bg-sensor-temperature/10 mr-3">
+                                    <i data-lucide="thermometer" class="w-5 h-5 text-sensor-temperature"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-900">Temperature History</h3>
+                            </div>
+                            <div class="flex items-center">
+                                <button id="toggleTempScale" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 hover:bg-primary-200 text-gray-700 mr-2">
+                                    Toggle Scale
+                                </button>
+                                <span id="tempScaleBadge" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 text-gray-700">
+                                    Logarithmic
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="chart-container">
+                                <canvas id="tempChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Humidity Chart -->
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between p-5 border-b border-gray-200">
+                            <div class="flex items-center mb-3 md:mb-0">
+                                <div class="p-2 rounded-lg bg-sensor-humidity/10 mr-3">
+                                    <i data-lucide="cloud" class="w-5 h-5 text-sensor-humidity"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-900">Humidity History</h3>
+                            </div>
+                            <div class="flex items-center">
+                                <button id="toggleHumidityScale" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 hover:bg-primary-200 text-gray-700 mr-2">
+                                    Toggle Scale
+                                </button>
+                                <span id="humidityScaleBadge" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 text-gray-700">
+                                    Logarithmic
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="chart-container">
+                                <canvas id="humidityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Light Chart -->
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between p-5 border-b border-gray-200">
+                            <div class="flex items-center mb-3 md:mb-0">
+                                <div class="p-2 rounded-lg bg-sensor-light/10 mr-3">
+                                    <i data-lucide="sun" class="w-5 h-5 text-sensor-light"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-900">Light Intensity History</h3>
+                            </div>
+                            <div class="flex items-center">
+                                <button id="toggleLightScale" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 hover:bg-primary-200 text-gray-700 mr-2">
+                                    Toggle Scale
+                                </button>
+                                <span id="lightScaleBadge" class="px-3 py-1.5 text-sm rounded-lg bg-primary-100 text-gray-700">
+                                    Logarithmic
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="chart-container">
+                                <canvas id="lightChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-4 border-t border-gray-200 mt-auto">
+            <div class="px-4 md:px-6">
+                <p class="text-center text-gray-600 text-sm">
+                    AgriSense IoT Monitoring System
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+    
+    <!-- Custom Script -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+        })();
+    </script>
+    
+    <!-- Dashboard Script - Direct ThingSpeak Integration -->
+    <!-- Configuration Script - Load environment variables -->
+    <script src="config.js"></script>
+    
+    <script src="dashboard.js"></script>
+    
+    <!-- Trends Script -->
+    <script src="Script.js"></script>
+    <script>
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize all charts for trends page
+            initializeCharts();
+        });
+    </script>
+</body>
+</html>

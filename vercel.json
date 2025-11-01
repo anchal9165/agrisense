@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "name": "agrisense-dashboard",
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ],
+  "env": {
+    "THINGSPEAK_CHANNEL_ID": "@thingspeak_channel_id",
+    "THINGSPEAK_API_KEY": "@thingspeak_api_key"
+  }
+}

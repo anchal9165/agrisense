@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense Diagnostic</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; }
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        .btn:hover { background: #2980b9; }
+        .result {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .success { background: #d4edda; color: #155724; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        .error { background: #f8d7da; color: #721c24; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .status-ok { background: #d4edda; }
+        .status-error { background: #f8d7da; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 AgriSense Diagnostic Tool</h1>
+        <p>Iss page se aap apne ThingSpeak connection ko test kar sakte hain aur errors dekh sakte hain.</p>
+        
+        <h2>Step 1: Test ThingSpeak API</h2>
+        <button class="btn" onclick="testAPI()">Test ThingSpeak Connection</button>
+        <div id="apiResult"></div>
+        
+        <h2>Step 2: Check Data Format</h2>
+        <button class="btn" onclick="checkData()">Check Latest Data</button>
+        <div id="dataResult"></div>
+        
+        <h2>Step 3: Test Dashboard Functions</h2>
+        <button class="btn" onclick="testDashboard()">Test Dashboard</button>
+        <div id="dashboardResult"></div>
+        
+        <h2>Configuration</h2>
+        <div class="result">
+API Key: 2KUG80FNMZ02NQGF
+Channel ID: 3063153
+Endpoint: https://api.thingspeak.com/channels/3063153/feeds/last.json?api_key=2KUG80FNMZ02NQGF
+        </div>
+    </div>
+
+    <script>
+        const apiKey = "2KUG80FNMZ02NQGF";
+        const channelId = "3063153";
+        
+        async function testAPI() {
+            const resultDiv = document.getElementById('apiResult');
+            resultDiv.innerHTML = '<div class="status">Testing...</div>';
+            
+            try {
+                const url = `https://api.thingspeak.com/channels/${channelId}/feeds/last.json?api_key=${apiKey}`;
+                console.log('Fetching from:', url);
+                
+                const response = await fetch(url);
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Data received:', data);
+                
+                resultDiv.innerHTML = `
+                    <div class="success">✅ Connection Successful!</div>
+                    <div class="result">${JSON.stringify(data, null, 2)}</div>
+                `;
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `
+                    <div class="error">❌ Error: ${error.message}</div>
+                    <div class="result">
+Error Details:
+- Message: ${error.message}
+- Type: ${error.name}
+
+Possible Solutions:
+1. Check your internet connection
+2. Verify API key is correct
+3. Make sure data simulator is running
+4. Wait 20-30 seconds and try again
+                    </div>
+                `;
+            }
+        }
+        
+        async function checkData() {
+            const resultDiv = document.getElementById('dataResult');
+            resultDiv.innerHTML = '<div class="status">Checking data...</div>';
+            
+            try {
+                const url = `https://api.thingspeak.com/channels/${channelId}/feeds/last.json?api_key=${apiKey}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                const processedData = {
+                    soilMoisture: +(data.field1 || 0),
+                    temperature: +(data.field2 || 0),
+                    humidity: +(data.field3 || 0),
+                    lightIntensity: +(data.field4 || 0),
+                    createdAt: new Date(data.created_at || new Date())
+                };
+                
+                let status = '<div class="success">✅ Data is valid!</div>';
+                
+                if (processedData.soilMoisture === 0 && processedData.temperature === 0) {
+                    status = '<div class="error">⚠️ Warning: All values are 0. Is data simulator running?</div>';
+                }
+                
+                resultDiv.innerHTML = `
+                    ${status}
+                    <div class="result">
+Processed Data:
+- Soil Moisture: ${processedData.soilMoisture}%
+- Temperature: ${processedData.temperature}°C
+- Humidity: ${processedData.humidity}%
+- Light Intensity: ${processedData.lightIntensity} lux
+- Last Updated: ${processedData.createdAt.toLocaleString()}
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+        
+        async function testDashboard() {
+            const resultDiv = document.getElementById('dashboardResult');
+            resultDiv.innerHTML = '<div class="status">Testing dashboard...</div>';
+            
+            let issues = [];
+            let successes = [];
+            
+            // Check for required DOM elements
+            const requiredElements = [
+                'soilMoistureValue',
+                'temperatureValue',
+                'humidityValue',
+                'lightValue',
+                'lastUpdate',
+                'connectionStatus'
+            ];
+            
+            requiredElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    successes.push(`✅ Found: ${id}`);
+                } else {
+                    issues.push(`❌ Missing: ${id}`);
+                }
+            });
+            
+            // Check if Script.js is loaded
+            if (typeof fetchThingSpeakData === 'function') {
+                successes.push('✅ Script.js loaded correctly');
+            } else {
+                issues.push('❌ Script.js not loaded or fetchThingSpeakData not found');
+            }
+            
+            const status = issues.length === 0 
+                ? '<div class="success">✅ Dashboard seems OK!</div>'
+                : '<div class="error">⚠️ Found some issues</div>';
+            
+            resultDiv.innerHTML = `
+                ${status}
+                <div class="result">
+Successes:
+${successes.join('\n')}
+
+Issues:
+${issues.length > 0 ? issues.join('\n') : 'None!'}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
